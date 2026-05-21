@@ -18,14 +18,14 @@ export function Navbar() {
   }, []);
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-background/60 backdrop-blur-2xl border-b border-white/5 shadow-lg" : "bg-transparent border-transparent"}`}>
-      <div className="max-w-7xl mx-auto px-6 h-13 flex items-center justify-between">
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-[rgba(8,8,12,0.85)] backdrop-blur-2xl border-b border-white/[0.055] shadow-[0_1px_0_rgba(255,255,255,0.04)]" : "bg-transparent border-transparent"}`}>
+      <div className={`max-w-7xl mx-auto px-6 flex items-center justify-between transition-all duration-300 ${scrolled ? "h-12" : "h-14"}`}>
         <Link href="/" className="flex items-center gap-2 font-semibold text-foreground hover:opacity-80 transition-opacity">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-500 to-indigo-500 flex items-center justify-center shadow-lg shadow-violet-500/20">
+          <div className="w-7 h-7 rounded-lg bg-violet-600 flex items-center justify-center">
             <Zap className="w-4 h-4 text-white" />
           </div>
-          <span className="font-display font-bold tracking-tight text-lg">AuditFlow</span>
-          <span className="text-xs px-2 py-0.5 rounded-full bg-white/8 text-violet-400 font-bold border border-violet-500/20">AI</span>
+          <span className="font-display font-bold tracking-tight text-white/90 text-lg">AuditFlow</span>
+          <span className="text-[11px] px-2 py-0.5 rounded-full bg-violet-500/10 text-violet-400 font-semibold border border-violet-500/15">AI</span>
         </Link>
 
         <div className="flex items-center gap-4">
@@ -40,7 +40,7 @@ export function Navbar() {
           </Button>
           {location !== "/audit" && (
             <Link href="/audit">
-              <Button size="sm" className="bg-gradient-to-r from-violet-600 to-indigo-600 hover:glow-primary text-white font-medium rounded-full px-5 border-none" data-testid="link-start-audit">
+              <Button size="sm" className="bg-violet-600 hover:bg-violet-500 text-white font-medium rounded-lg px-4 border-none" data-testid="link-start-audit">
                 Start Audit
               </Button>
             </Link>

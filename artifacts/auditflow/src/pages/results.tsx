@@ -46,7 +46,7 @@ const STATUS_LABELS: Record<string, string> = {
   unnecessary: "Unnecessary",
 };
 
-const CHART_COLORS = ["#7c3aed", "#06b6d4", "#f59e0b", "#ef4444", "#10b981", "#6366f1", "#d97706", "#2563eb"];
+const CHART_COLORS = ["#7c3aed", "#6d28d9", "#8b5cf6", "#a78bfa", "#c4b5fd", "#5b21b6", "#4c1d95", "#ddd6fe"];
 
 export default function ResultsPage() {
   const { auditId } = useParams();
@@ -135,87 +135,75 @@ export default function ResultsPage() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <div className="inline-flex items-center px-3 py-1 rounded-full bg-gradient-to-r from-violet-500/20 to-cyan-500/20 border border-white/10 text-xs font-bold text-white mb-4">
+            <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.07] text-[11px] font-medium text-white/50 mb-4 tracking-wide">
               Audit Complete
             </div>
-            <h1 className="text-5xl font-display font-bold tracking-tight text-white mb-2">
+            <h1 className="text-5xl font-display font-semibold tracking-[-0.04em] text-white mb-2">
               {isOptimized ? "You're well optimized" : (
-                <>Save <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-400 glow-green">${Math.floor(results.totalMonthlySavings).toLocaleString()}/mo</span></>
+                <>Save <span className="text-gradient">${Math.floor(results.totalMonthlySavings).toLocaleString()}/mo</span></>
               )}
             </h1>
-            <p className="text-xl text-muted-foreground">
+            <p className="text-lg text-white/45">
               {audit.companyName ? `${audit.companyName} · ` : ""}{audit.teamSize}-person team · {results.toolResults.length} tools analyzed
             </p>
           </div>
-          <div className="flex gap-3">
-            <Button variant="outline" size="lg" onClick={handleShare} className="glass gap-2 rounded-full border-white/10 hover:bg-white/10" data-testid="button-share-report">
-              <Copy className="w-4 h-4" /> Share
+          <div className="flex gap-2.5">
+            <Button variant="outline" size="sm" onClick={handleShare} className="gap-2 bg-white/[0.04] border border-white/[0.08] text-white/70 hover:bg-white/[0.07] rounded-xl transition-colors" data-testid="button-share-report">
+              <Copy className="w-3.5 h-3.5" /> Share
             </Button>
             <Link href="/audit">
-              <Button size="lg" className="glass bg-white/10 gap-2 rounded-full border-white/10 hover:bg-white/20 text-white" data-testid="button-new-audit">
-                New Audit <ArrowRight className="w-4 h-4" />
+              <Button size="sm" className="bg-violet-600 hover:bg-violet-500 gap-2 rounded-xl text-white transition-colors" data-testid="button-new-audit">
+                New Audit <ArrowRight className="w-3.5 h-3.5" />
               </Button>
             </Link>
           </div>
         </div>
 
         {/* Summary cards */}
-        <div className="grid sm:grid-cols-3 gap-6 mb-12">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            whileHover={{ y: -4 }}
-            transition={{ delay: 0.1 }}
-            className="p-8 rounded-3xl glass relative overflow-hidden group hover:glow-primary"
-            data-testid="card-monthly-savings"
-          >
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-violet-500 to-cyan-500" />
-            <div className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-4">Monthly savings</div>
-            <div className="text-5xl font-display font-bold text-green-400 drop-shadow-[0_0_8px_rgba(74,222,128,0.3)]">
-              <AnimatedCounter value={results.totalMonthlySavings} />
-            </div>
-            <div className="text-sm text-white/50 mt-2">of ${results.totalMonthlySpend.toLocaleString()} total spend</div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            whileHover={{ y: -4 }}
-            transition={{ delay: 0.15 }}
-            className="p-8 rounded-3xl glass relative overflow-hidden group hover:glow-primary"
-            data-testid="card-annual-savings"
-          >
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-violet-500 to-cyan-500" />
-            <div className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-4">Annual savings</div>
-            <div className="text-5xl font-display font-bold text-green-400 drop-shadow-[0_0_8px_rgba(74,222,128,0.3)]">
-              <AnimatedCounter value={results.totalAnnualSavings} />
-            </div>
-            <div className="text-sm text-white/50 mt-2">compounded over 12 months</div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            whileHover={{ y: -4 }}
-            transition={{ delay: 0.2 }}
-            className="p-8 rounded-3xl glass relative overflow-hidden group hover:glow-primary"
-            data-testid="card-savings-pct"
-          >
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-violet-500 to-cyan-500" />
-            <div className="text-sm font-bold text-muted-foreground uppercase tracking-wider mb-4">Savings rate</div>
-            <div className={`text-5xl font-display font-bold drop-shadow-md ${isOptimized ? "text-green-400" : isHighSavings ? "text-orange-400" : "text-yellow-400"}`}>
-              <AnimatedCounter value={results.savingsPercentage} prefix="" decimals={1} />%
-            </div>
-            <div className="text-sm text-white/50 mt-2">
-              {isOptimized ? "Top quartile — excellent" : isHighSavings ? "Significant waste detected" : "Moderate optimization potential"}
-            </div>
-          </motion.div>
+        <div className="grid sm:grid-cols-3 gap-4 mb-10">
+          {[
+            {
+              label: "Monthly Savings",
+              value: <AnimatedCounter value={results.totalMonthlySavings} />,
+              sub: `of $${results.totalMonthlySpend.toLocaleString()} total spend`,
+              testId: "card-monthly-savings",
+              delay: 0.1,
+            },
+            {
+              label: "Annual Savings",
+              value: <AnimatedCounter value={results.totalAnnualSavings} />,
+              sub: "compounded over 12 months",
+              testId: "card-annual-savings",
+              delay: 0.15,
+            },
+            {
+              label: "Savings Rate",
+              value: <><AnimatedCounter value={results.savingsPercentage} prefix="" decimals={1} />%</>,
+              sub: isOptimized ? "Top quartile — excellent" : isHighSavings ? "Significant waste detected" : "Moderate potential",
+              testId: "card-savings-pct",
+              delay: 0.2,
+            },
+          ].map((card, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: card.delay }}
+              className="p-7 rounded-2xl bg-white/[0.025] border border-white/[0.06] relative overflow-hidden"
+              data-testid={card.testId}
+            >
+              <div className="absolute top-0 left-0 right-0 h-[2px] bg-violet-500/25" />
+              <div className="text-[11px] font-semibold text-white/35 uppercase tracking-[0.12em] mb-4">{card.label}</div>
+              <div className="text-4xl font-display font-semibold text-white">{card.value}</div>
+              <div className="text-xs text-white/35 mt-2">{card.sub}</div>
+            </motion.div>
+          ))}
         </div>
 
         {/* Charts */}
-        <div className="grid lg:grid-cols-2 gap-8 mb-12">
-          <div className="p-8 rounded-3xl glass bg-white/2 relative">
-            <h3 className="font-bold text-lg mb-6 text-white">Spend breakdown</h3>
+        <div className="grid lg:grid-cols-2 gap-5 mb-10">
+          <div className="p-7 rounded-2xl bg-white/[0.025] border border-white/[0.06] relative">
+            <h3 className="text-sm font-semibold text-white/75 mb-6 uppercase tracking-wider">Spend breakdown</h3>
             <div className="relative">
               <ResponsiveContainer width="100%" height={250}>
                 <PieChart>
@@ -244,8 +232,8 @@ export default function ResultsPage() {
             </div>
           </div>
 
-          <div className="p-8 rounded-3xl glass bg-white/2">
-            <h3 className="font-bold text-lg mb-6 text-white">Current vs. optimized</h3>
+          <div className="p-7 rounded-2xl bg-white/[0.025] border border-white/[0.06]">
+            <h3 className="text-sm font-semibold text-white/75 mb-6 uppercase tracking-wider">Current vs. optimized</h3>
             <ResponsiveContainer width="100%" height={280}>
               <BarChart data={barData} barSize={20} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                 <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#888' }} axisLine={false} tickLine={false} />
@@ -263,60 +251,56 @@ export default function ResultsPage() {
         </div>
 
         {/* Per-tool breakdown */}
-        <div className="mb-12">
-          <h2 className="text-3xl font-display font-bold mb-8 text-white">Per-tool analysis</h2>
-          <div className="grid gap-4">
+        <div className="mb-10">
+          <h2 className="text-xl font-semibold text-white/75 mb-5 uppercase tracking-wider text-sm">Per-tool analysis</h2>
+          <div className="grid gap-3">
             {results.toolResults.map((tool, i) => (
               <motion.div
                 key={tool.toolId}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.05 * i }}
-                whileHover={{ scale: 1.01, boxShadow: `0 0 15px 0 ${STATUS_COLORS[tool.status]}30` }}
-                className="p-6 rounded-2xl glass flex flex-col md:flex-row gap-6 border-l-4 transition-all"
-                style={{ borderLeftColor: STATUS_COLORS[tool.status] }}
+                transition={{ delay: 0.04 * i }}
+                className="p-6 rounded-2xl bg-white/[0.02] border border-white/[0.055] flex flex-col md:flex-row gap-6 border-l-2 transition-colors duration-500 hover:bg-white/[0.03]"
+                style={{ borderLeftColor: `${STATUS_COLORS[tool.status]}50` }}
                 data-testid={`card-tool-${tool.toolId}`}
               >
                 <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-2">
-                    <h3 className="text-xl font-bold text-white">{tool.toolName}</h3>
-                    <span className="text-xs px-3 py-1 rounded-full font-bold" style={{
-                      background: `${STATUS_COLORS[tool.status]}20`,
-                      color: STATUS_COLORS[tool.status],
+                  <div className="flex items-center gap-2.5 mb-2.5">
+                    <h3 className="text-base font-semibold text-white/90">{tool.toolName}</h3>
+                    <span className="text-[10px] px-2.5 py-0.5 rounded-full font-semibold uppercase tracking-wide" style={{
+                      background: `${STATUS_COLORS[tool.status]}12`,
+                      color: `${STATUS_COLORS[tool.status]}cc`,
+                      border: `1px solid ${STATUS_COLORS[tool.status]}20`,
                     }}>
                       {STATUS_LABELS[tool.status]}
                     </span>
                   </div>
-                  <p className="text-base text-white/80 mb-4">{tool.recommendation}</p>
-                  <div className="bg-black/40 rounded-xl p-4 text-sm text-white/60 leading-relaxed border border-white/5">
+                  <p className="text-sm text-white/60 mb-3 leading-[1.75]">{tool.recommendation}</p>
+                  <div className="bg-white/[0.025] rounded-xl p-3.5 text-sm text-white/40 leading-[1.75] border border-white/[0.04]">
                     {tool.reasoning}
                   </div>
                   {tool.suggestedAlternative && (
-                    <div className="mt-4 text-sm text-violet-400 flex items-center gap-2 font-medium">
-                      <TrendingDown className="w-4 h-4 flex-shrink-0" />
-                      Consider switching to: {tool.suggestedAlternative}
+                    <div className="mt-3 text-xs text-violet-400/70 flex items-center gap-1.5">
+                      <TrendingDown className="w-3.5 h-3.5 flex-shrink-0" />
+                      Consider: {tool.suggestedAlternative}
                     </div>
                   )}
                 </div>
-                <div className="md:w-48 text-right flex flex-col justify-center bg-white/5 rounded-xl p-4 border border-white/5">
-                  <div className="text-3xl font-display font-bold">
+                <div className="md:w-44 text-right flex flex-col justify-center bg-white/[0.02] rounded-xl p-4 border border-white/[0.04]">
+                  <div className="text-2xl font-semibold font-display">
                     {tool.monthlySavings > 0 ? (
-                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-400">
-                        +${tool.monthlySavings.toFixed(0)}/mo
-                      </span>
+                      <span className="text-emerald-400/80">+${tool.monthlySavings.toFixed(0)}/mo</span>
                     ) : (
-                      <span className="text-muted-foreground">—</span>
+                      <span className="text-white/25">—</span>
                     )}
                   </div>
-                  <div className="text-sm text-white/50 mt-1">${tool.currentMonthlySpend}/mo current</div>
-                  
+                  <div className="text-xs text-white/35 mt-1">${tool.currentMonthlySpend}/mo current</div>
                   {tool.currentMonthlySpend > 0 && (
-                     <div className="mt-4 w-full bg-black/50 h-2 rounded-full overflow-hidden">
-                       <div className="h-full rounded-full" style={{ 
-                         width: `${Math.max(10, (tool.optimizedMonthlySpend / tool.currentMonthlySpend) * 100)}%`,
-                         background: tool.optimizedMonthlySpend < tool.currentMonthlySpend ? '#22c55e' : '#7c3aed'
-                       }} />
-                     </div>
+                    <div className="mt-3.5 w-full bg-white/[0.05] h-1.5 rounded-full overflow-hidden">
+                      <div className="h-full rounded-full bg-violet-500/50" style={{
+                        width: `${Math.max(10, (tool.optimizedMonthlySpend / tool.currentMonthlySpend) * 100)}%`,
+                      }} />
+                    </div>
                   )}
                 </div>
               </motion.div>
@@ -325,43 +309,38 @@ export default function ResultsPage() {
         </div>
 
         {/* AI Summary */}
-        <div className="mb-12 p-8 rounded-3xl glass gradient-border relative overflow-hidden glow-primary">
-          <div className="absolute inset-0 animate-shimmer opacity-20 pointer-events-none" />
-          <div className="relative z-10">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-8 h-8 rounded-full bg-violet-500/20 flex items-center justify-center border border-violet-500/30">
-                <Zap className="w-4 h-4 text-violet-400" />
-              </div>
-              <h3 className="font-bold text-lg text-white">AI-Generated Summary</h3>
+        <div className="mb-10 p-7 rounded-2xl bg-white/[0.02] border border-white/[0.06] border-l-2 border-l-violet-500/30">
+          <div className="flex items-center gap-2.5 mb-4">
+            <div className="w-7 h-7 rounded-lg bg-violet-500/10 border border-violet-500/20 flex items-center justify-center">
+              <Zap className="w-3.5 h-3.5 text-violet-400/80" />
             </div>
-            <p className="text-lg text-white/80 leading-relaxed font-medium">{results.aiSummary}</p>
+            <h3 className="text-sm font-semibold text-white/60 uppercase tracking-wider">AI-Generated Summary</h3>
           </div>
+          <p className="text-base text-white/70 leading-[1.75]">{results.aiSummary}</p>
         </div>
 
         {/* CTA */}
         {isHighSavings ? (
-          <div className="p-10 rounded-3xl noise bg-gradient-to-br from-orange-600/90 to-red-600/90 border border-orange-400/30 shadow-2xl shadow-orange-500/20 text-white">
-            <div className="flex flex-col md:flex-row items-center gap-8 text-center md:text-left relative z-10">
-              <div className="w-20 h-20 rounded-2xl bg-white/10 flex items-center justify-center flex-shrink-0 backdrop-blur-md border border-white/20">
-                <TrendingUp className="w-10 h-10 text-white drop-shadow-md" />
-              </div>
-              <div className="flex-1">
-                <h3 className="text-3xl font-display font-bold mb-3 drop-shadow-sm">Significant savings opportunity detected</h3>
-                <p className="text-lg text-white/90 mb-6">
-                  With ${Math.floor(results.totalAnnualSavings).toLocaleString()} in annual savings on the table, it may be worth a 20-minute consultation to build an implementation plan.
-                </p>
-                <Button size="lg" className="gap-2 bg-white text-orange-600 hover:bg-white/90 font-bold text-lg px-8 rounded-full shadow-lg" data-testid="button-consultation-cta">
-                  Book Free Consultation <ExternalLink className="w-5 h-5" />
-                </Button>
-              </div>
+          <div className="p-8 rounded-2xl bg-amber-500/[0.06] border border-amber-500/[0.12] flex flex-col md:flex-row items-start gap-6">
+            <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/15 flex items-center justify-center flex-shrink-0">
+              <TrendingUp className="w-5 h-5 text-amber-400/80" />
+            </div>
+            <div className="flex-1">
+              <h3 className="text-lg font-semibold text-white/85 mb-2">Significant savings opportunity detected</h3>
+              <p className="text-sm text-white/45 mb-5 leading-[1.75]">
+                With ${Math.floor(results.totalAnnualSavings).toLocaleString()} in annual savings on the table, it may be worth a short consultation to build an implementation plan.
+              </p>
+              <Button size="sm" className="bg-violet-600 hover:bg-violet-500 gap-2 rounded-xl text-white transition-colors" data-testid="button-consultation-cta">
+                Book Free Consultation <ExternalLink className="w-3.5 h-3.5" />
+              </Button>
             </div>
           </div>
         ) : isOptimized ? (
-          <div className="p-10 rounded-3xl bg-gradient-to-br from-green-600/20 to-emerald-600/20 border border-green-500/30 flex flex-col md:flex-row items-center gap-6 text-center md:text-left glass">
-            <CheckCircle2 className="w-16 h-16 text-green-400 flex-shrink-0 glow-green rounded-full" />
+          <div className="p-8 rounded-2xl bg-emerald-500/[0.04] border border-emerald-500/[0.1] flex items-start gap-5">
+            <CheckCircle2 className="w-5 h-5 text-emerald-400/70 flex-shrink-0 mt-0.5" />
             <div>
-              <h3 className="text-2xl font-bold mb-2 text-white">Your stack is well-optimized</h3>
-              <p className="text-lg text-white/70">You're already in the top quartile. Run another audit in 90 days — AI tool pricing changes frequently.</p>
+              <h3 className="text-base font-semibold text-white/80 mb-1.5">Your stack is well-optimized</h3>
+              <p className="text-sm text-white/45 leading-[1.75]">You're already in the top quartile. Run another audit in 90 days — AI tool pricing changes frequently.</p>
             </div>
           </div>
         ) : null}

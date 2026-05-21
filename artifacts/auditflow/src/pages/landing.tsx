@@ -113,8 +113,9 @@ export default function LandingPage() {
       {/* Hero */}
       <section className="pt-32 lg:pt-40 pb-24 px-6 relative">
         <div className="absolute inset-0 -z-10 pointer-events-none">
-          <motion.div style={{ y: y1 }} className="absolute top-0 left-1/4 -translate-x-1/2 w-[800px] h-[600px] bg-violet-600/20 rounded-full blur-[120px]" />
-          <motion.div style={{ y: y2 }} className="absolute top-20 right-1/4 translate-x-1/4 w-[500px] h-[500px] bg-cyan-500/15 rounded-full blur-[100px]" />
+          <motion.div style={{ y: y1 }} className="absolute top-0 left-1/4 -translate-x-1/2 w-[900px] h-[700px] bg-violet-600/6 rounded-full blur-[140px]" />
+          <motion.div style={{ y: y2 }} className="absolute top-20 right-1/4 w-[600px] h-[500px] bg-indigo-500/5 rounded-full blur-[120px]" />
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-white/[0.012] rounded-full blur-[100px]" />
         </div>
 
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
@@ -124,9 +125,9 @@ export default function LandingPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full gradient-border bg-black/40 text-sm font-medium mb-8">
-                <Sparkles className="w-4 h-4 text-violet-400" />
-                <span className="text-white">AI Spend Intelligence for Startups</span>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.07] text-sm font-medium mb-8">
+                <Sparkles className="w-3.5 h-3.5 text-violet-400/70" />
+                <span className="text-white/60">AI Spend Intelligence for Startups</span>
               </div>
             </motion.div>
 
@@ -134,7 +135,7 @@ export default function LandingPage() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-6xl lg:text-8xl font-display font-bold tracking-[-0.04em] leading-[0.95] mb-6"
+              className="text-6xl lg:text-8xl font-display font-semibold tracking-[-0.05em] leading-[0.95] mb-7"
             >
               Stop overpaying<br />
               <span className="text-gradient">for AI tools</span>
@@ -144,24 +145,24 @@ export default function LandingPage() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-xl text-muted-foreground max-w-lg mb-10 leading-relaxed"
+              className="text-xl text-white/50 max-w-md mb-10 leading-[1.75]"
             >
-              AuditFlow analyzes your AI subscription stack in 3 minutes and identifies exactly where you're wasting money.
+              AuditFlow analyzes your AI subscription stack in 3 minutes and identifies exactly where you're wasting money — duplicate tools, idle seats, wrong pricing tiers.
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-col sm:flex-row gap-4"
+              className="flex flex-col sm:flex-row gap-3"
             >
               <Link href="/audit">
-                <Button size="lg" className="bg-gradient-to-r from-violet-600 to-indigo-600 hover:glow-primary text-white font-semibold gap-2 px-8 h-14 rounded-full border-none" data-testid="button-hero-cta">
+                <Button size="lg" className="bg-violet-600 hover:bg-violet-500 text-white font-medium gap-2 px-7 h-12 rounded-xl border-none transition-colors duration-300" data-testid="button-hero-cta">
                   Run Free Audit
                   <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
-              <Button size="lg" variant="outline" className="h-14 px-8 font-medium rounded-full glass hover:bg-white/10" data-testid="button-hero-secondary">
+              <Button size="lg" variant="outline" className="h-12 px-7 font-medium rounded-xl bg-white/[0.04] border border-white/[0.08] text-white/70 hover:bg-white/[0.07] transition-colors duration-300" data-testid="button-hero-secondary">
                 See sample report
               </Button>
             </motion.div>
@@ -170,43 +171,111 @@ export default function LandingPage() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.5 }}
-              className="mt-10 flex flex-wrap gap-6 text-sm text-muted-foreground font-mono"
+              className="mt-8 flex flex-wrap gap-5 text-sm text-white/35"
             >
-              <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-400 glow-green rounded-full" /> No credit card</span>
-              <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-green-400 glow-green rounded-full" /> 3-minute audit</span>
+              <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500/70" /> No credit card</span>
+              <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500/70" /> 3-minute audit</span>
+              <span className="flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5 text-emerald-500/70" /> Shareable report</span>
             </motion.div>
           </div>
 
+          {/* Floating analytics panel */}
           <motion.div
-            initial={{ opacity: 0, x: 40, rotateY: 10 }}
-            animate={{ opacity: 1, x: 0, rotateY: -3, y: [0, -8, 0] }}
-            transition={{ 
-              opacity: { duration: 0.8, delay: 0.4 },
-              x: { duration: 0.8, delay: 0.4 },
-              y: { repeat: Infinity, duration: 4, ease: "easeInOut" }
-            }}
-            className="hidden lg:block relative perspective-1000 rotate-1"
-            style={{ transformStyle: "preserve-3d" }}
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.9, delay: 0.4 }}
+            className="hidden lg:flex flex-col items-center relative py-14 px-6"
           >
-            <div className="glass p-6 rounded-3xl glow-primary">
-              <div className="flex items-center gap-4 mb-6">
-                <div className="w-16 h-16 rounded-full border-[6px] border-violet-500 border-r-transparent border-b-cyan-400 rotate-45" />
-                <div>
-                  <div className="text-sm text-muted-foreground">Monthly Waste</div>
-                  <div className="text-3xl font-display font-bold text-white">$620</div>
+            {/* Secondary card — top offset */}
+            <motion.div
+              animate={{ y: [0, -5, 0] }}
+              transition={{ repeat: Infinity, duration: 6, ease: "easeInOut", delay: 0.5 }}
+              className="absolute top-2 right-2 z-10 card-surface rounded-2xl p-4 w-44 shadow-xl rotate-[-1.5deg] opacity-85"
+            >
+              <div className="text-[10px] text-white/40 uppercase tracking-widest mb-1.5">Tools analyzed</div>
+              <div className="text-xl font-semibold text-white">4 active</div>
+              <div className="mt-2 flex gap-1">
+                {[40, 65, 35, 80].map((h, i) => (
+                  <div key={i} className="flex-1 bg-violet-500/20 rounded-sm" style={{ height: `${h * 0.28}px` }} />
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Main analytics card */}
+            <motion.div
+              animate={{ y: [0, -7, 0] }}
+              transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
+              className="card-surface rounded-2xl p-6 w-[380px] shadow-[0_32px_80px_rgba(0,0,0,0.5)] z-20 relative"
+            >
+              {/* Header */}
+              <div className="flex items-center justify-between mb-5">
+                <span className="text-sm text-white/50 font-medium">AI Spend Analysis</span>
+                <div className="flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/15 rounded-full px-2.5 py-1">
+                  <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="text-[10px] text-emerald-400 font-semibold uppercase tracking-wide">Live</span>
                 </div>
               </div>
-              <div className="space-y-3">
-                <div className="bg-white/5 p-4 rounded-xl border border-white/5 flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Current spend</span>
-                  <span className="font-mono text-white">$1,348/mo</span>
+
+              {/* Main metric */}
+              <div className="mb-1">
+                <div className="text-5xl font-bold text-white tracking-tight">$620</div>
+                <div className="text-xs text-white/35 mt-1">monthly waste detected &nbsp;·&nbsp; <span className="text-red-400/70">↑ 41% vs benchmark</span></div>
+              </div>
+
+              {/* Sparkline */}
+              <div className="my-4">
+                <svg viewBox="0 0 200 44" fill="none" className="w-full" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#f87171" stopOpacity="0.15" />
+                      <stop offset="100%" stopColor="#f87171" stopOpacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <polyline points="0,38 33,32 66,27 100,20 133,14 166,9 200,4" fill="none" stroke="#f87171" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.8" />
+                  <polygon points="0,38 33,32 66,27 100,20 133,14 166,9 200,4 200,44 0,44" fill="url(#sg)" />
+                </svg>
+              </div>
+
+              {/* Sub-metric pills */}
+              <div className="grid grid-cols-2 gap-2 mb-4">
+                <div className="bg-white/[0.03] border border-white/[0.05] rounded-xl p-3">
+                  <div className="text-lg font-semibold text-white">$1,348</div>
+                  <div className="text-[11px] text-white/35 mt-0.5">current spend</div>
                 </div>
-                <div className="bg-white/5 p-4 rounded-xl border border-white/5 flex justify-between items-center">
-                  <span className="text-sm text-muted-foreground">Savings rate</span>
-                  <span className="font-mono text-green-400 glow-green bg-green-400/10 px-2 py-1 rounded">46%</span>
+                <div className="bg-white/[0.03] border border-white/[0.05] rounded-xl p-3">
+                  <div className="text-lg font-semibold text-emerald-400">46%</div>
+                  <div className="text-[11px] text-white/35 mt-0.5">savings rate</div>
                 </div>
               </div>
-            </div>
+
+              {/* Finding rows */}
+              <div className="space-y-2.5 border-t border-white/[0.05] pt-4">
+                {[
+                  { label: "Cursor + Windsurf overlap", saving: "+$240/mo" },
+                  { label: "Enterprise tier mismatch", saving: "+$180/mo" },
+                  { label: "Unused API credits", saving: "+$200/mo" },
+                ].map((row, i) => (
+                  <div key={i} className="flex items-center gap-2.5">
+                    <div className="w-1.5 h-1.5 rounded-full bg-red-400/50 flex-shrink-0" />
+                    <span className="text-xs text-white/45 flex-1">{row.label}</span>
+                    <span className="text-xs font-mono text-emerald-400/80">{row.saving}</span>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Third card — bottom offset */}
+            <motion.div
+              animate={{ y: [0, -4, 0] }}
+              transition={{ repeat: Infinity, duration: 7, ease: "easeInOut", delay: 1 }}
+              className="absolute bottom-2 -left-2 z-10 card-surface rounded-2xl p-4 w-48 shadow-xl rotate-[1deg] opacity-75"
+            >
+              <div className="text-[10px] text-white/40 uppercase tracking-widest mb-1.5">Audit score</div>
+              <div className="text-xl font-semibold text-amber-400">63 / 100</div>
+              <div className="mt-2 w-full bg-white/[0.06] rounded-full h-1.5">
+                <div className="h-1.5 rounded-full bg-gradient-to-r from-amber-500 to-red-500" style={{ width: "63%" }} />
+              </div>
+            </motion.div>
           </motion.div>
         </div>
 
@@ -215,64 +284,62 @@ export default function LandingPage() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.6 }}
-          className="max-w-5xl mx-auto mt-24 grid sm:grid-cols-3 gap-4"
+          className="max-w-4xl mx-auto mt-20 grid sm:grid-cols-3 divide-x divide-white/[0.05] bg-white/[0.015] rounded-2xl border border-white/[0.06] overflow-hidden"
         >
           {[
             { label: "Audits Completed", value: totalAudits, prefix: "", suffix: "+" },
             { label: "Savings Identified", value: totalSavings / 1000000, prefix: "$", suffix: "M+", decimals: 1 },
             { label: "Avg Savings Found", value: avgSavings, prefix: "", suffix: "%" },
           ].map((stat, i) => (
-            <div key={i} className="glass rounded-2xl p-8 text-center relative overflow-hidden group hover:glow-primary transition-all">
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-violet-500 to-cyan-500 opacity-50 group-hover:opacity-100 transition-opacity" />
-              <div className="text-4xl font-display font-bold text-white group-hover:text-green-400 transition-colors">
+            <div key={i} className="px-8 py-7 text-center relative border-t-2 border-violet-500/15">
+              <div className="text-4xl font-display font-semibold text-white">
                 <AnimatedNumber value={stat.value} prefix={stat.prefix} suffix={stat.suffix} decimals={stat.decimals ?? 0} />
               </div>
-              <div className="text-xs text-muted-foreground mt-2 font-medium uppercase tracking-widest">{stat.label}</div>
+              <div className="text-[11px] text-white/35 mt-2 font-medium uppercase tracking-[0.12em]">{stat.label}</div>
             </div>
           ))}
         </motion.div>
       </section>
 
       {/* Tool visualization */}
-      <section className="py-32 px-6 relative">
+      <section className="py-28 px-6 relative">
         <div className="max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <div className="text-xs font-bold uppercase tracking-widest text-violet-400 mb-4">The Problem</div>
-              <h2 className="text-5xl font-display font-bold tracking-tight mb-6 leading-tight">
+              <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-violet-400/65 mb-5">The Problem</div>
+              <h2 className="text-4xl lg:text-5xl font-display font-semibold tracking-[-0.03em] mb-6 leading-[1.1]">
                 Your team is paying for the same AI three times
               </h2>
-              <p className="text-muted-foreground text-xl leading-relaxed mb-10">
+              <p className="text-white/50 text-lg leading-[1.75] mb-8">
                 The average startup has 4.2 AI subscriptions with 60%+ feature overlap. Tools get added one-by-one, seats accumulate, and nobody has a single view of what's actually being used.
               </p>
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {[
-                  { text: "Cursor and Windsurf both active on the same team", color: "border-l-violet-500" },
-                  { text: "Enterprise seats for a 3-person team", color: "border-l-cyan-500" },
-                  { text: "API credits with near-zero utilization", color: "border-l-emerald-500" },
-                ].map((item, i) => (
-                  <div key={i} className={`flex items-center gap-4 text-base p-4 glass rounded-xl border-l-4 ${item.color}`}>
-                    <TrendingDown className="w-5 h-5 text-red-400 flex-shrink-0" />
-                    <span className="text-white font-medium">{item.text}</span>
+                  "Cursor and Windsurf both active on the same team",
+                  "Enterprise seats for a 3-person team",
+                  "API credits with near-zero utilization",
+                ].map((text, i) => (
+                  <div key={i} className="flex items-center gap-3 text-sm p-3.5 bg-white/[0.02] border border-white/[0.05] rounded-xl">
+                    <div className="w-1.5 h-1.5 rounded-full bg-red-400/60 flex-shrink-0" />
+                    <span className="text-white/60">{text}</span>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="space-y-4">
+            <div className="space-y-2.5">
               {TOOLS.map((tool, i) => (
                 <motion.div
                   key={tool.name}
                   initial={{ opacity: 0, x: 20 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  whileHover={{ scale: 1.02 }}
+                  whileHover={{ y: -1, backgroundColor: "rgba(255,255,255,0.025)" }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.08, duration: 0.4 }}
-                  className="flex items-center gap-4 p-5 rounded-xl glass hover:glow-primary cursor-pointer transition-all border-l-4"
-                  style={{ borderLeftColor: tool.color }}
+                  transition={{ delay: i * 0.06, duration: 0.5 }}
+                  className="flex items-center gap-4 p-4 rounded-xl bg-white/[0.015] border border-white/[0.05] transition-all duration-500"
                 >
-                  <div className="w-4 h-4 rounded-full flex-shrink-0" style={{ background: tool.color, boxShadow: `0 0 10px ${tool.color}` }} />
-                  <span className="text-lg font-medium flex-1 text-white">{tool.name}</span>
-                  <span className="text-sm font-mono text-red-400 bg-red-400/10 px-3 py-1 rounded-md">{tool.waste} wasted</span>
+                  <div className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: tool.color, opacity: 0.7 }} />
+                  <span className="text-sm font-medium flex-1 text-white/75">{tool.name}</span>
+                  <span className="text-xs font-mono text-red-300/60 bg-red-400/[0.06] border border-red-400/[0.08] px-2.5 py-1 rounded-md">{tool.waste} wasted</span>
                 </motion.div>
               ))}
             </div>
@@ -281,50 +348,33 @@ export default function LandingPage() {
       </section>
 
       {/* How it works */}
-      <section className="py-32 px-6 relative border-y border-white/5 bg-black/20">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-20">
-            <div className="text-xs font-bold uppercase tracking-widest text-cyan-400 mb-4">How It Works</div>
-            <h2 className="text-5xl font-display font-bold tracking-tight text-white">Audit in 3 steps</h2>
+      <section className="py-28 px-6 relative border-y border-white/[0.05] bg-white/[0.01]">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-16">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-violet-400/65 mb-4">How It Works</div>
+            <h2 className="text-4xl lg:text-5xl font-display font-semibold tracking-[-0.03em]">Audit in 3 steps</h2>
           </div>
-          <div className="grid md:grid-cols-3 gap-8 relative">
-            <div className="hidden md:block absolute top-12 left-[15%] right-[15%] h-0.5 border-t-2 border-dashed border-white/10" />
+          <div className="grid md:grid-cols-3 gap-6 relative">
+            <div className="hidden md:block absolute top-10 left-[18%] right-[18%] border-t border-dashed border-white/[0.08]" />
             {[
-              {
-                step: "01",
-                title: "Select your tools",
-                desc: "Pick from 8 major AI tools and enter your current plan, monthly spend, and seat count.",
-                icon: BarChart3,
-              },
-              {
-                step: "02",
-                title: "Add team context",
-                desc: "Tell us your team size and primary use case so we can apply the right benchmarks.",
-                icon: Globe,
-              },
-              {
-                step: "03",
-                title: "Get your savings report",
-                desc: "Our engine cross-references pricing matrices and usage patterns to surface actionable savings.",
-                icon: TrendingDown,
-              },
+              { step: "01", title: "Select your tools", desc: "Pick from 8 major AI tools and enter your current plan, monthly spend, and seat count.", icon: BarChart3 },
+              { step: "02", title: "Add team context", desc: "Tell us your team size and primary use case so we can apply the right benchmarks.", icon: Globe },
+              { step: "03", title: "Get your savings report", desc: "Our engine cross-references pricing matrices and usage patterns to surface actionable savings.", icon: TrendingDown },
             ].map((item, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.15, duration: 0.5 }}
-                className="glass p-8 rounded-3xl relative z-10 gradient-border bg-black/60"
+                transition={{ delay: i * 0.1, duration: 0.5 }}
+                className="bg-white/[0.02] border border-white/[0.055] rounded-2xl p-7 relative z-10"
               >
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-violet-600 to-cyan-600 flex items-center justify-center mb-6 text-white font-bold font-mono text-lg shadow-lg">
-                  {item.step}
+                <div className="text-[11px] font-mono text-white/25 uppercase tracking-[0.15em] mb-5">{item.step}</div>
+                <div className="w-11 h-11 bg-white/[0.04] border border-white/[0.07] rounded-xl flex items-center justify-center mb-5">
+                  <item.icon className="w-5 h-5 text-violet-400/80" />
                 </div>
-                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500/20 to-indigo-500/20 flex items-center justify-center mb-6 border border-white/10">
-                  <item.icon className="w-6 h-6 text-violet-300" />
-                </div>
-                <h3 className="font-semibold text-2xl mb-3 text-white">{item.title}</h3>
-                <p className="text-muted-foreground text-base leading-relaxed">{item.desc}</p>
+                <h3 className="text-lg font-medium text-white/90 mb-2.5">{item.title}</h3>
+                <p className="text-sm text-white/45 leading-[1.75]">{item.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -332,37 +382,35 @@ export default function LandingPage() {
       </section>
 
       {/* Features */}
-      <section className="py-32 px-6">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-20">
-            <div className="text-xs font-bold uppercase tracking-widest text-violet-400 mb-4">Features</div>
-            <h2 className="text-5xl font-display font-bold tracking-tight text-white">Everything you need to cut waste</h2>
+      <section className="py-28 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-violet-400/65 mb-4">Features</div>
+            <h2 className="text-4xl lg:text-5xl font-display font-semibold tracking-[-0.03em]">Everything you need to cut waste</h2>
           </div>
-          <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
-              { icon: Zap, title: "Overlap detection", desc: "Automatically identifies duplicate subscriptions serving the same purpose.", height: "h-64" },
-              { icon: BarChart3, title: "Per-tool breakdown", desc: "Precise savings amounts per tool with reasoning and alternative suggestions.", height: "h-72" },
-              { icon: TrendingDown, title: "Seat analysis", desc: "Flags idle seats and mismatches between team size and purchased licenses.", height: "h-64" },
-              { icon: Lock, title: "Shareable reports", desc: "Generate a clean public URL to share with your team or board — no sensitive data exposed.", height: "h-80" },
-              { icon: Globe, title: "Pricing benchmarks", desc: "Real monthly pricing data manually updated from official pages across all tools.", height: "h-64" },
-              { icon: Sparkles, title: "AI summary", desc: "Plain-language explanation of your specific situation and the key actions to take.", height: "h-72" },
+              { icon: Zap, title: "Overlap detection", desc: "Automatically identifies duplicate subscriptions serving the same purpose." },
+              { icon: BarChart3, title: "Per-tool breakdown", desc: "Precise savings amounts per tool with reasoning and alternative suggestions." },
+              { icon: TrendingDown, title: "Seat analysis", desc: "Flags idle seats and mismatches between team size and purchased licenses." },
+              { icon: Lock, title: "Shareable reports", desc: "Generate a clean public URL to share with your team or board — no sensitive data exposed." },
+              { icon: Globe, title: "Pricing benchmarks", desc: "Real monthly pricing data manually updated from official pages across all tools." },
+              { icon: Sparkles, title: "AI summary", desc: "Plain-language explanation of your specific situation and the key actions to take." },
             ].map((feature, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                whileHover={{ y: -5 }}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                whileHover={{ y: -2, backgroundColor: "rgba(255,255,255,0.028)" }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4 }}
-                className={`p-8 rounded-3xl glass hover:gradient-border transition-all group flex flex-col justify-between break-inside-avoid ${feature.height}`}
+                transition={{ delay: i * 0.06, duration: 0.5 }}
+                className="bg-white/[0.015] border border-white/[0.05] rounded-2xl p-6 transition-all duration-500"
               >
-                <div>
-                  <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center mb-6 group-hover:glow-primary transition-all border border-white/10">
-                    <feature.icon className="w-6 h-6 text-white" />
-                  </div>
-                  <h3 className="font-semibold text-xl mb-3 text-white">{feature.title}</h3>
-                  <p className="text-base text-muted-foreground leading-relaxed">{feature.desc}</p>
+                <div className="w-10 h-10 bg-white/[0.04] border border-white/[0.06] rounded-xl flex items-center justify-center mb-5">
+                  <feature.icon className="w-4.5 h-4.5 text-violet-400/75" />
                 </div>
+                <h3 className="text-base font-medium text-white/85 mb-2">{feature.title}</h3>
+                <p className="text-sm text-white/40 leading-[1.75]">{feature.desc}</p>
               </motion.div>
             ))}
           </div>
@@ -370,36 +418,37 @@ export default function LandingPage() {
       </section>
 
       {/* Testimonials */}
-      <section className="py-32 px-6 bg-black/30 border-y border-white/5">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-20">
-            <h2 className="text-5xl font-display font-bold tracking-tight text-white">Trusted by engineering teams</h2>
+      <section className="py-28 px-6 border-y border-white/[0.05] bg-white/[0.008]">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-14">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-violet-400/65 mb-4">Testimonials</div>
+            <h2 className="text-4xl lg:text-5xl font-display font-semibold tracking-[-0.03em]">Trusted by engineering teams</h2>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-3 gap-4">
             {TESTIMONIALS.map((t, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="p-8 rounded-3xl glass flex flex-col gap-6 relative overflow-hidden"
+                transition={{ delay: i * 0.08, duration: 0.5 }}
+                className="bg-white/[0.02] border border-white/[0.05] rounded-2xl p-6 flex flex-col gap-5 relative overflow-hidden"
               >
-                <div className="absolute -top-6 -right-6 text-8xl font-serif text-violet-500/20">"</div>
-                <p className="text-lg text-white/90 leading-relaxed flex-1 relative z-10">{t.quote}</p>
-                <div className="flex items-center justify-between mt-auto">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-violet-600 to-cyan-500 p-[2px]">
-                      <div className="w-full h-full rounded-full bg-black/80 flex items-center justify-center text-sm font-bold text-white">
+                <div className="absolute -top-4 -right-4 text-7xl font-serif text-white/[0.04] select-none">"</div>
+                <p className="text-sm text-white/60 leading-[1.75] flex-1 relative z-10">{t.quote}</p>
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-500/40 to-indigo-500/40 p-[1px]">
+                      <div className="w-full h-full rounded-full bg-[rgba(10,10,20,0.9)] flex items-center justify-center text-xs font-semibold text-white/80">
                         {t.author.charAt(0)}
                       </div>
                     </div>
                     <div>
-                      <div className="text-sm font-semibold text-white">{t.author}</div>
-                      <div className="text-xs text-muted-foreground">{t.role}</div>
+                      <div className="text-xs font-medium text-white/80">{t.author}</div>
+                      <div className="text-[11px] text-white/35">{t.role}</div>
                     </div>
                   </div>
-                  <div className="text-lg font-mono font-bold text-green-400 glow-green">{t.savings}</div>
+                  <div className="text-sm font-mono font-semibold text-emerald-400/80">{t.savings}</div>
                 </div>
               </motion.div>
             ))}
@@ -408,21 +457,22 @@ export default function LandingPage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-32 px-6">
-        <div className="max-w-3xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-5xl font-display font-bold tracking-tight text-white">Common questions</h2>
+      <section className="py-28 px-6">
+        <div className="max-w-2xl mx-auto">
+          <div className="text-center mb-12">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-violet-400/65 mb-4">FAQ</div>
+            <h2 className="text-4xl font-display font-semibold tracking-[-0.03em]">Common questions</h2>
           </div>
-          <div className="space-y-4">
+          <div className="space-y-2">
             {FAQS.map((faq, i) => (
-              <div key={i} className={`glass rounded-2xl overflow-hidden transition-all ${openFaq === i ? 'border-l-4 border-l-violet-500 bg-white/10' : ''}`}>
+              <div key={i} className={`bg-white/[0.015] border rounded-xl overflow-hidden transition-all duration-500 ${openFaq === i ? 'border-white/[0.08] border-l-2 border-l-violet-500/40' : 'border-white/[0.05]'}`}>
                 <button
-                  className="w-full text-left px-8 py-6 flex items-center justify-between text-white font-medium text-lg"
+                  className="w-full text-left px-6 py-4 flex items-center justify-between text-white/80 font-medium text-sm hover:text-white transition-colors duration-300"
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
                   data-testid={`button-faq-${i}`}
                 >
                   {faq.q}
-                  <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform duration-300 ${openFaq === i ? "rotate-180" : ""}`} />
+                  <ChevronDown className={`w-4 h-4 text-white/30 transition-transform duration-300 flex-shrink-0 ml-4 ${openFaq === i ? "rotate-180" : ""}`} />
                 </button>
                 <AnimatePresence>
                   {openFaq === i && (
@@ -430,10 +480,11 @@ export default function LandingPage() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.3 }}
                       className="overflow-hidden"
                     >
-                      <div className="px-8 pb-6 pt-0">
-                        <p className="text-base text-muted-foreground leading-relaxed">{faq.a}</p>
+                      <div className="px-6 pb-5 pt-1">
+                        <p className="text-sm text-white/45 leading-[1.75]">{faq.a}</p>
                       </div>
                     </motion.div>
                   )}
@@ -445,34 +496,34 @@ export default function LandingPage() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-32 px-6 relative overflow-hidden noise">
-        <div className="absolute inset-0 bg-gradient-to-br from-violet-900/40 via-black to-cyan-900/20 -z-10" />
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <h2 className="text-6xl font-display font-bold tracking-tight mb-8">
+      <section className="py-28 px-6 relative overflow-hidden">
+        <div className="absolute inset-0 -z-10" style={{ background: "radial-gradient(ellipse at 50% 100%, rgba(109,40,217,0.1) 0%, transparent 65%)" }} />
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-5xl font-display font-semibold tracking-[-0.04em] mb-6">
             Find out what you're <span className="text-gradient">wasting today</span>
           </h2>
-          <p className="text-xl text-white/70 mb-12 max-w-2xl mx-auto">
-            Free, takes 3 minutes, and gives you a shareable report with exact dollar amounts. No credit card required.
+          <p className="text-white/45 mb-10 text-lg leading-[1.75] max-w-xl mx-auto">
+            Free, takes 3 minutes, and gives you a shareable report with exact dollar amounts.
           </p>
           <Link href="/audit">
-            <Button size="lg" className="bg-gradient-to-r from-violet-600 to-indigo-600 hover:glow-primary text-white font-bold gap-3 px-12 h-16 text-lg rounded-full" data-testid="button-final-cta">
+            <Button size="lg" className="bg-violet-600 hover:bg-violet-500 text-white font-medium gap-2 px-8 h-12 rounded-xl transition-colors duration-300" data-testid="button-final-cta">
               Start Your Free Audit
-              <ArrowRight className="w-5 h-5" />
+              <ArrowRight className="w-4 h-4" />
             </Button>
           </Link>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-white/10 bg-black/50 py-12 px-6">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-lg font-bold text-white">
-            <div className="w-6 h-6 rounded-full bg-gradient-to-br from-violet-500 to-cyan-500 flex items-center justify-center">
+      <footer className="border-t border-white/[0.05] py-10 px-6">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2 text-sm font-semibold text-white/70">
+            <div className="w-5 h-5 rounded-md bg-violet-600 flex items-center justify-center">
               <Zap className="w-3 h-3 text-white" />
             </div>
             AuditFlow AI
           </div>
-          <p className="text-sm text-muted-foreground">&copy; 2025 AuditFlow AI. Built for scale.</p>
+          <p className="text-xs text-white/25">&copy; 2025 AuditFlow AI. Built for startups.</p>
         </div>
       </footer>
     </div>
