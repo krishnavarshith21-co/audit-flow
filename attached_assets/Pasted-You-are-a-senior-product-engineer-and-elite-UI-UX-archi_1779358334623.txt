@@ -1,0 +1,346 @@
+You are a senior product engineer and elite UI/UX architect.
+
+Build a production-grade startup-level SaaS web application called “AuditFlow AI” — an AI Spend Audit platform that helps startups analyze and optimize overspending on AI subscriptions and API usage.
+
+The final product must feel like something launched by Stripe, Linear, Vercel, or Ramp — NOT a student project or template clone.
+
+==================================================
+TECH STACK (MANDATORY)
+==================================================
+
+Use:
+- Next.js 15 (App Router)
+- TypeScript
+- Tailwind CSS
+- Shadcn UI
+- Framer Motion
+- Zustand
+- React Hook Form
+- Zod
+- Supabase
+- Resend
+- Lucide React
+- Recharts
+
+==================================================
+CORE PRODUCT IDEA
+==================================================
+
+Users enter:
+- AI tools they use
+- plan type
+- monthly spend
+- team size
+- seat count
+- primary use case
+
+The system generates:
+- overspending analysis
+- optimization recommendations
+- alternative tools
+- monthly + annual savings
+- AI-generated personalized summary
+- shareable audit report URL
+
+==================================================
+SUPPORTED TOOLS
+==================================================
+
+Support:
+- Cursor
+- GitHub Copilot
+- Claude
+- ChatGPT
+- Anthropic API
+- OpenAI API
+- Gemini
+- Windsurf
+
+Each tool must support:
+- plan selection
+- monthly spend
+- seat count
+
+==================================================
+UI / UX REQUIREMENTS
+==================================================
+
+The UI must feel:
+- premium
+- futuristic
+- enterprise-grade
+- clean
+- modern
+- smooth
+- highly polished
+
+Design inspiration:
+- Linear
+- Stripe
+- Vercel
+- Arc Browser
+- Raycast
+- Ramp
+
+DO NOT:
+- generate generic dashboard UI
+- use ordinary Tailwind templates
+- use cluttered layouts
+- use childish gradients
+- use boring forms
+- use admin-template style components
+
+==================================================
+VISUAL DESIGN SYSTEM
+==================================================
+
+Use:
+- premium typography hierarchy
+- proper spacing system
+- elegant card layouts
+- glassmorphism carefully
+- subtle gradients
+- smooth shadows
+- layered UI depth
+- premium animations
+- micro interactions
+- hover transitions
+- loading skeletons
+- animated number counters
+- animated charts
+- responsive layouts
+
+Animations must:
+- feel smooth and intentional
+- not excessive
+- maintain performance
+
+==================================================
+LANDING PAGE
+==================================================
+
+Build a stunning landing page containing:
+- premium hero section
+- animated metrics
+- AI savings visualization
+- interactive dashboard preview
+- feature sections
+- trust indicators
+- testimonials (mocked)
+- FAQ
+- call-to-actions
+
+Hero copy should feel startup-level and conversion-focused.
+
+==================================================
+AUDIT FLOW
+==================================================
+
+Build a beautiful multi-step audit experience:
+1. Tool selection
+2. Spend input
+3. Team information
+4. Usage patterns
+5. Processing animation
+6. Results dashboard
+
+Persist form state using localStorage or Zustand persistence.
+
+==================================================
+RESULTS PAGE
+==================================================
+
+This is the most important page.
+
+It must look:
+- screenshot-worthy
+- highly shareable
+- visually impressive
+
+Include:
+- total monthly savings
+- annual savings
+- per-tool breakdown
+- recommendation cards
+- optimization reasoning
+- charts
+- animated insights
+- AI-generated summary
+- upgrade/downgrade suggestions
+- benchmark visualization
+
+For high savings:
+- prominently surface Credex consultation CTA
+
+For low savings:
+- honestly tell users they are already optimized
+
+==================================================
+AUDIT ENGINE
+==================================================
+
+DO NOT use AI for calculations.
+
+Use:
+- hardcoded rule engine
+- pricing matrices
+- decision trees
+- deterministic logic
+
+Recommendations must feel:
+- financially rational
+- believable
+- realistic
+
+Examples:
+- small teams using enterprise plans
+- duplicated overlapping subscriptions
+- unnecessary premium tiers
+- cheaper equivalent alternatives
+
+==================================================
+AI SUMMARY
+==================================================
+
+Use OpenAI or Anthropic API ONLY for:
+- personalized summary paragraph
+
+Requirements:
+- graceful fallback handling
+- loading states
+- retry handling
+- prompt abstraction
+
+==================================================
+BACKEND
+==================================================
+
+Use Supabase for:
+- audit storage
+- lead capture
+- shareable reports
+
+Use Resend for:
+- transactional emails
+- audit confirmation
+
+==================================================
+SHAREABLE REPORTS
+==================================================
+
+Generate:
+- public audit URLs
+- Open Graph metadata
+- Twitter preview cards
+- clean public report pages
+
+Sensitive information must be removed from public reports.
+
+==================================================
+PERFORMANCE
+==================================================
+
+Target:
+- Lighthouse Performance ≥ 90
+- Accessibility ≥ 95
+- Best Practices ≥ 95
+
+Optimize:
+- lazy loading
+- animation performance
+- image optimization
+- code splitting
+- server rendering
+
+==================================================
+ARCHITECTURE
+==================================================
+
+Create scalable structure:
+
+src/
+ ├── app/
+ ├── components/
+ │    ├── ui/
+ │    ├── audit/
+ │    ├── dashboard/
+ │    ├── landing/
+ │    └── shared/
+ ├── hooks/
+ ├── store/
+ ├── services/
+ ├── lib/
+ ├── types/
+ ├── constants/
+ ├── utils/
+ ├── animations/
+ ├── styles/
+ └── providers/
+
+==================================================
+CODE QUALITY
+==================================================
+
+Requirements:
+- production-quality code
+- reusable components
+- strict TypeScript
+- modular architecture
+- clean naming
+- maintainable logic
+- proper error handling
+- no duplicated code
+- clean API abstraction
+
+==================================================
+EXTRA PREMIUM TOUCHES
+==================================================
+
+Add:
+- command palette
+- keyboard shortcuts
+- animated counters
+- smooth onboarding flow
+- polished empty states
+- premium loading screens
+- animated background effects
+- subtle noise textures
+- beautiful mobile responsiveness
+- dark/light mode
+- toast notifications
+- intelligent transitions
+
+==================================================
+DELIVERABLES
+==================================================
+
+Also generate:
+- README.md
+- ARCHITECTURE.md
+- DEVLOG.md template
+- REFLECTION.md template
+- TESTS.md
+- PRICING_DATA.md
+- PROMPTS.md
+
+==================================================
+IMPORTANT
+==================================================
+
+This must NOT look AI-generated or beginner-level.
+
+The final experience should feel:
+- startup-funded
+- investor-demo ready
+- Product Hunt launch ready
+- enterprise polished
+
+Prioritize:
+1. Premium UI/UX
+2. Product thinking
+3. Smooth user flow
+4. Believable audit logic
+5. Performance
+6. Clean architecture
+
+Build this like a real SaaS product that could realistically launch next month.

@@ -1,15 +1,18 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: AuditFlow AI API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: audits
+    description: Audit operations
+  - name: reports
+    description: Public report operations
 paths:
   /healthz:
     get:
@@ -24,6 +27,96 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /audits:
+    get:
+      operationId: listAudits
+      tags: [audits]
+      summary: List recent audits
+      responses:
+        "200":
+          description: List of audits
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Audit"
+    post:
+      operationId: createAudit
+      tags: [audits]
+      summary: Create and run a new audit
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AuditInput"
+      responses:
+        "201":
+          description: Audit created with results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Audit"
+        "400":
+          description: Invalid input
+
+  /audits/{id}:
+    get:
+      operationId: getAudit
+      tags: [audits]
+      summary: Get a specific audit
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Audit details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Audit"
+        "404":
+          description: Audit not found
+
+  /reports/{shareToken}:
+    get:
+      operationId: getReport
+      tags: [reports]
+      summary: Get public shareable report
+      parameters:
+        - name: shareToken
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Public report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PublicReport"
+        "404":
+          description: Report not found
+
+  /stats/summary:
+    get:
+      operationId: getStatsSummary
+      tags: [audits]
+      summary: Get aggregate stats across all audits
+      responses:
+        "200":
+          description: Aggregate statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StatsSummary"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +127,146 @@ components:
       required:
         - status
 
+    ToolEntry:
+      type: object
+      required: [toolId, plan, monthlySpend, seats]
+      properties:
+        toolId:
+          type: string
+          description: "Identifier: cursor, github_copilot, claude, chatgpt, anthropic_api, openai_api, gemini, windsurf"
+        plan:
+          type: string
+        monthlySpend:
+          type: number
+        seats:
+          type: integer
+
+    AuditInput:
+      type: object
+      required: [tools, teamSize, primaryUseCase, email]
+      properties:
+        tools:
+          type: array
+          items:
+            $ref: "#/components/schemas/ToolEntry"
+        teamSize:
+          type: integer
+        primaryUseCase:
+          type: string
+        email:
+          type: string
+        companyName:
+          type: ["string", "null"]
+
+    ToolResult:
+      type: object
+      required: [toolId, toolName, currentMonthlySpend, optimizedMonthlySpend, monthlySavings, annualSavings, status, recommendation, reasoning, suggestedAlternative]
+      properties:
+        toolId:
+          type: string
+        toolName:
+          type: string
+        currentMonthlySpend:
+          type: number
+        optimizedMonthlySpend:
+          type: number
+        monthlySavings:
+          type: number
+        annualSavings:
+          type: number
+        status:
+          type: string
+          description: "optimized | overspending | duplicate | unnecessary"
+        recommendation:
+          type: string
+        reasoning:
+          type: string
+        suggestedAlternative:
+          type: ["string", "null"]
+        currentPlan:
+          type: string
+        suggestedPlan:
+          type: ["string", "null"]
+
+    AuditResult:
+      type: object
+      required: [totalMonthlySpend, totalOptimizedSpend, totalMonthlySavings, totalAnnualSavings, savingsPercentage, toolResults, aiSummary, overallStatus]
+      properties:
+        totalMonthlySpend:
+          type: number
+        totalOptimizedSpend:
+          type: number
+        totalMonthlySavings:
+          type: number
+        totalAnnualSavings:
+          type: number
+        savingsPercentage:
+          type: number
+        toolResults:
+          type: array
+          items:
+            $ref: "#/components/schemas/ToolResult"
+        aiSummary:
+          type: string
+        overallStatus:
+          type: string
+          description: "highly_optimized | moderate_savings | significant_savings | major_savings"
+        topRecommendation:
+          type: string
+
+    Audit:
+      type: object
+      required: [id, shareToken, createdAt, tools, teamSize, primaryUseCase, email, results]
+      properties:
+        id:
+          type: integer
+        shareToken:
+          type: string
+        createdAt:
+          type: string
+        tools:
+          type: array
+          items:
+            $ref: "#/components/schemas/ToolEntry"
+        teamSize:
+          type: integer
+        primaryUseCase:
+          type: string
+        email:
+          type: string
+        companyName:
+          type: ["string", "null"]
+        results:
+          $ref: "#/components/schemas/AuditResult"
+
+    PublicReport:
+      type: object
+      required: [shareToken, createdAt, teamSize, primaryUseCase, results]
+      properties:
+        shareToken:
+          type: string
+        createdAt:
+          type: string
+        teamSize:
+          type: integer
+        primaryUseCase:
+          type: string
+        companyName:
+          type: ["string", "null"]
+        results:
+          $ref: "#/components/schemas/AuditResult"
+
+    StatsSummary:
+      type: object
+      required: [totalAudits, totalSavingsIdentified, averageSavingsPercentage, topWastedTool, totalSpendAnalyzed]
+      properties:
+        totalAudits:
+          type: integer
+        totalSavingsIdentified:
+          type: number
+        averageSavingsPercentage:
+          type: number
+        topWastedTool:
+          type: string
+        totalSpendAnalyzed:
+          type: number

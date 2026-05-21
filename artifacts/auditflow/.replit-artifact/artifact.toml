@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "AuditFlow AI"
+version = "1.0.0"
+id = "artifacts/auditflow"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22088
+
+[services.development]
+run = "pnpm --filter @workspace/auditflow run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/auditflow", "run", "build" ]
+publicDir = "artifacts/auditflow/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22088"
+BASE_PATH = "/"
